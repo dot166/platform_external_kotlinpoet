@@ -103,7 +103,7 @@ private fun isDefaultValue(value: Any?, defaultValue: Any?): Boolean {
 }
 
 @OptIn(ExperimentalKotlinPoetApi::class)
-private val AnnotationUseSiteTarget.kpAnalog: UseSiteTarget?
+private val AnnotationUseSiteTarget.kpAnalog: UseSiteTarget
   get() =
     when (this) {
       AnnotationUseSiteTarget.FILE -> UseSiteTarget.FILE
@@ -116,7 +116,6 @@ private val AnnotationUseSiteTarget.kpAnalog: UseSiteTarget?
       AnnotationUseSiteTarget.SETPARAM -> UseSiteTarget.SETPARAM
       AnnotationUseSiteTarget.DELEGATE -> UseSiteTarget.DELEGATE
       AnnotationUseSiteTarget.ALL -> UseSiteTarget.ALL
-      else -> null // temporary fix until google or squareup fixes it
     }
 
 private fun addValueToBlock(value: Any, member: CodeBlock.Builder, omitDefaultValues: Boolean) {
